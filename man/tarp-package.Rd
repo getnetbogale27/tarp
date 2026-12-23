@@ -29,8 +29,8 @@ Useful links:
 
 Authors:
 \itemize{
-  \item Temesgen Zewotir (\href{https://orcid.org/0000-0003-1503-8055}{ORCID}) [copyright holder]
-  \item Solomon W. Harrar (\href{https://orcid.org/0000-0001-6802-340X}{ORCID}) [copyright holder]
+  \item Temesgen Zewotir (\href{https://orcid.org/0000-0003-1503-8055}{ORCID}) (Method and supervision) [copyright holder]
+  \item Solomon W. Harrar (\href{https://orcid.org/0000-0001-6802-340X}{ORCID}) (Method and supervision) [copyright holder]
 }
 
 }

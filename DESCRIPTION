@@ -7,9 +7,9 @@ Authors@R: c(
            email = "getnetbogale145@gmail.com",
            comment = c(ORCID = "0000-0002-7107-8388")),
     person("Temesgen", "Zewotir", role = c("aut", "cph"),
-           comment = c(ORCID = "0000-0003-1503-8055")),
+           comment = c("Method and supervision", ORCID = "0000-0003-1503-8055")),
     person("Solomon W.", "Harrar", role = c("aut", "cph"),
-           comment = c(ORCID = "0000-0001-6802-340X")))
+           comment = c("Method and supervision", ORCID = "0000-0001-6802-340X")))
 Description: Finds suspicious values in tables of indicators by country and year,
     and tells data errors apart from real extreme events. The method is the
     trend-aware robust procedure (TARP). Each series is compared with its own

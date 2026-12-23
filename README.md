@@ -69,8 +69,8 @@ A verdict is a judgement from the numbers alone. Where it matters, check the ori
 
 ## Authors and citation
 
-Getnet B. Begashaw (maintainer), Temesgen Zewotir and Solomon W. Harrar. To cite the package, see
-`citation("tarp")`. There is also a [web application](https://getnet-begashaw.shinyapps.io/TARP/)
+Getnet B. Begashaw (maintainer), Temesgen Zewotir and Solomon W. Harrar (method and supervision).
+To cite the package, see `citation("tarp")`. There is also a [web application](https://getnet-begashaw.shinyapps.io/TARP/)
 that needs no R. Questions and problems: [open an issue](https://github.com/getnetbogale27/tarp/issues).
 
 ## Licence
