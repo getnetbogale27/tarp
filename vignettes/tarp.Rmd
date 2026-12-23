@@ -1,0 +1,202 @@
+---
+title: "Finding and repairing data errors with tarp"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Finding and repairing data errors with tarp}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5)
+```
+
+Tables of indicators by country and year contain two kinds of extreme values. Some are mistakes,
+such as a slipped decimal point. Others are real, such as the effect of a drought. A rule that removes
+everything unusual also removes the real events. TARP, the trend-aware robust procedure, tries to
+tell them apart, and leaves the last word to you.
+
+This tutorial takes one table from start to finish.
+
+## 1. Your table
+
+TARP needs a data frame with
+
+* a **country** column (any unit followed over time will do),
+* a **year** column, with at least 8 different years,
+* one **numeric column for each indicator**,
+* and, if you have it, a **region** column.
+
+Missing values are allowed. We use a small simulated table, because we then know which values are wrong.
+
+```{r}
+library(tarp)
+sim <- tarp_simulate(seed = 1, n_region = 2, n_errors = 8, n_shocks = 2)
+mydata <- cbind(sim$df, sim$X)
+mydata[1:4, 1:6]
+```
+
+With your own file, this would be `mydata <- read.csv("myfile.csv")`.
+
+## 2. Run TARP
+
+```{r}
+x <- tarp(mydata)
+x
+```
+
+If your columns have other names, say so: `tarp(mydata, country = "nation", year = "yr")`.
+
+Two more arguments are worth knowing. TARP does not guess which values are impossible; you can tell it:
+
+```{r, eval = FALSE}
+tarp(mydata,
+     nonneg = "co2_per_capita",                       # cannot be negative
+     pct = c("literacy_rate", "electricity_access"))  # between 0 and 100
+```
+
+And if a cell contains text such as `"n/a!"`, TARP stops and names it. Correct the cell, or use
+`text = "missing"` to treat all such cells as missing.
+
+## 3. Look at the result
+
+```{r}
+summary(x)
+```
+
+Each flagged value has one of three verdicts.
+
+| Verdict | Meaning | What to do |
+|---|---|---|
+| `error` | a data error | accept the proposed repair, or correct it |
+| `review` | the evidence is mixed | check the original source |
+| `keep` | unusual, but it looks real | nothing |
+
+All of them are in `x$flags`, the clearest errors first.
+
+```{r}
+head(x$flags[, c("country", "year", "variable", "value", "verdict", "proposed")])
+```
+
+`plot()` shows where the problems are:
+
+```{r}
+#| fig.alt: "Bar chart of the number of data errors and of values to check, for each indicator."
+plot(x)
+```
+
+## 4. Why was this value flagged?
+
+Take the first one.
+
+```{r}
+#| fig.alt: "One series over time with its trend. One value lies far below the trend; the proposed repair lies on it."
+f <- x$flags[1, ]
+plot(x, f$country, f$variable)
+```
+
+```{r}
+why <- tarp_explain(x, f$country, f$variable, f$year)
+cat(strwrap(why$sentence), sep = "\n")
+```
+
+TARP looks at three things: the distance from the trend of the series, the distance from
+the same year in the countries it is compared with, and whether related indicators moved as well.
+
+```{r}
+unlist(why$evidence)
+```
+
+You can also ask what TARP would say if the value were another one:
+
+```{r}
+tarp_what_if(x, f$country, f$variable, f$year, values = c(f$value, 45, f$proposed))
+```
+
+A value of 45 would still lie off the trend, but not by enough for this indicator, whose values
+differ widely between countries. TARP would not flag it (`clean`).
+
+## 5. Decide
+
+`tarp()` has not changed anything. To accept every proposed repair:
+
+```{r}
+out <- tarp_clean(x)
+head(out$log[, c("country", "year", "variable", "original", "final", "decision")])
+```
+
+`out$cleaned` is the repaired table. Its last column, `repaired_cells`, names what was changed in each row.
+
+It is better to decide value by value. Take rows of `x$flags` and add an `action`:
+
+```{r}
+d <- x$flags[1:3, c("country", "year", "variable")]
+d$action <- c("accept", "keep", "custom")
+d$value  <- c(NA, NA, 71.5)
+d$note   <- c("", "confirmed by the statistics office", "corrected from the yearbook")
+out <- tarp_clean(x, d)
+out$log[, c("country", "year", "variable", "original", "final", "note")]
+```
+
+| Action | Effect |
+|---|---|
+| `accept` | use the proposed repair |
+| `keep` | keep the value as recorded |
+| `custom` | use the number in `value` |
+| `checked` | checked at the source: keep the value |
+| `repair_unchecked` | a value to check that could not be checked: repair it as an error |
+
+Save the table and the log together:
+
+```{r, eval = FALSE}
+write.csv(out$cleaned, "cleaned.csv", row.names = FALSE)
+write.csv(out$log, "change-log.csv", row.names = FALSE)
+```
+
+## 6. Report
+
+`tarp_methods_text()` writes a paragraph for your report, from the run and your decisions.
+
+```{r}
+cat(strwrap(tarp_methods_text(x, d)), sep = "\n")
+```
+
+## How well did it do here?
+
+In this table we know the truth: `r sum(sim$truth == "error")` errors and
+`r sum(sim$truth == "shock")` values changed by real shocks were put in. The table compares it with the verdicts.
+
+```{r}
+at <- cbind(match(paste(x$flags$country, x$flags$year), paste(sim$df$country, sim$df$year)),
+            match(x$flags$variable, sim$ind))
+verdict <- matrix("not flagged", nrow(sim$X), ncol(sim$X))
+one_cell <- !is.na(at[, 2])
+verdict[at[one_cell, ]] <- x$flags$verdict[one_cell]
+truth <- ifelse(sim$truth == "", "ordinary", sim$truth)
+table(truth = truth, verdict = verdict)
+```
+
+TARP found seven of the eight errors. It took the other one for a real value, and called one
+ordinary value an error. No real shock was called an error. Most of the ordinary values under `keep` are
+unusual next to the other countries but follow their own trend.
+
+This is a small and easy table, so do not expect the same from real data. For a harder test,
+`tarp_benchmark()` gives a simulated panel of 195 countries and 85 indicators with known errors,
+and `tarp_benchmark_score()` scores a run on it.
+
+## Which countries are compared
+
+A country is compared with others in the same year. By default (`peers = "auto"`) these are
+
+* its **geographic neighbours**, when every country in the table is African, as in the paper;
+* the countries of its **region**, when the table has a region column;
+* **all** the other countries otherwise.
+
+If your table has no regions, adding them lets TARP compare like with like.
+
+## What to keep in mind
+
+* A verdict comes from the numbers alone. TARP does not know the history of a country or how
+  a survey was done.
+* A proposed repair is an estimate, not the true value. Prefer the original source when you can reach it.
+* Short series, and series with many gaps, give weaker evidence.

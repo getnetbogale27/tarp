@@ -1,0 +1,43 @@
+Package: tarp
+Type: Package
+Title: Flag and Repair Data Errors in Indicator Panels
+Version: 0.3.0
+Authors@R: c(
+    person("Getnet B.", "Begashaw", role = c("aut", "cre", "cph"),
+           email = "getnetbogale145@gmail.com",
+           comment = c(ORCID = "0000-0002-7107-8388")),
+    person("Temesgen", "Zewotir", role = c("aut", "cph"),
+           comment = c(ORCID = "0000-0003-1503-8055")),
+    person("Solomon W.", "Harrar", role = c("aut", "cph"),
+           comment = c(ORCID = "0000-0001-6802-340X")))
+Description: Finds suspicious values in tables of indicators by country and year,
+    and tells data errors apart from real extreme events. The method is the
+    trend-aware robust procedure (TARP). Each series is compared with its own
+    robust trend, with the same year in neighbouring countries or in the region,
+    and with related indicators of the same country. An isolated extreme value is
+    classed as a data error and a repair is proposed, by interpolation or by
+    multiple imputation; an extreme value that other indicators support is kept as
+    real; mixed evidence is referred for checking at the source. No value is changed
+    until the user accepts a repair. Every flag is explained in plain language, and
+    a simulated benchmark panel with known errors is included.
+License: MIT + file LICENSE
+URL: https://github.com/getnetbogale27/tarp,
+    https://getnet-begashaw.shinyapps.io/TARP/
+BugReports: https://github.com/getnetbogale27/tarp/issues
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1)
+Imports:
+    graphics,
+    stats,
+    utils,
+    jsonlite
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

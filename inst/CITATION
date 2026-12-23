@@ -1,0 +1,10 @@
+## When the paper is published, add it here as a bibentry() of type "Article", with its DOI.
+bibentry(
+  bibtype = "Manual",
+  key = "tarp",
+  title = "tarp: Flag and Repair Data Errors in Indicator Panels",
+  author = c(person("Getnet B.", "Begashaw"), person("Temesgen", "Zewotir"), person("Solomon W.", "Harrar")),
+  year = if (is.null(meta$Date)) "2026" else substr(meta$Date, 1, 4),
+  note = paste("R package version", meta$Version),
+  url = "https://getnet-begashaw.shinyapps.io/TARP/"
+)

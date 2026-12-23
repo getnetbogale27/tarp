@@ -1,0 +1,89 @@
+variable,label
+beef_buffalo_producing_animals,"Beef and buffalo meat, producing animals"
+production_index_food,Food production index
+production_index_livestock,Livestock production index
+arable_land,Arable land
+agricultural_area_share,Agricultural area (share of land)
+hen_eggs_production,Hen-eggs production
+banana_production,Banana production
+n2o_agriculture,"N₂O emissions, agriculture"
+cereal_yield,Cereal yield
+gdp_per_capita_growth,GDP per capita growth
+fisheries_production,Fisheries production
+cattle_stocks,Cattle stocks
+cassava_production,Cassava production
+citrus_production,Citrus production
+cattle_offal_producing_animals,"Cattle offal, producing animals"
+goat_offal_producing_animals,"Goat offal, producing animals"
+fruit_area_harvested,Fruit area harvested
+fruit_production,Fruit production
+goat_stocks,Goat stocks
+production_index_agriculture,Agricultural production index
+production_index_crops,Crop production index
+precipitation_depth,Precipitation depth
+ch4_fugitive,"CH₄ emissions, fugitive"
+ch4_industrial_combustion,"CH₄ emissions, industrial combustion"
+ch4_industrial_processes,"CH₄ emissions, industrial processes"
+ch4_power,"CH₄ emissions, power industry"
+ch4_transport,"CH₄ emissions, transport"
+n2o_total_excl_lulucf,"N₂O emissions, total excl. LULUCF"
+n2o_buildings,"N₂O emissions, buildings"
+n2o_fugitive,"N₂O emissions, fugitive"
+n2o_industrial_combustion,"N₂O emissions, industrial combustion"
+n2o_industrial_processes,"N₂O emissions, industrial processes"
+co2_total_excl_lulucf,"CO₂ emissions, total excl. LULUCF"
+n2o_power,"N₂O emissions, power industry"
+n2o_transport,"N₂O emissions, transport"
+energy_intensity,Energy intensity
+renewable_energy_share,Renewable energy share
+mean_temperature,Mean temperature
+mean_rainfall,Mean rainfall
+co2_buildings,"CO₂ emissions, buildings"
+co2_fugitive,"CO₂ emissions, fugitive"
+co2_industrial_combustion,"CO₂ emissions, industrial combustion"
+co2_industrial_processes,"CO₂ emissions, industrial processes"
+co2_power,"CO₂ emissions, power industry"
+co2_transport,"CO₂ emissions, transport"
+ch4_buildings,"CH₄ emissions, buildings"
+mortality_air_pollution,Mortality from air pollution
+ch4_agriculture,"CH₄ emissions, agriculture"
+ch4_waste,"CH₄ emissions, waste"
+n2o_waste,"N₂O emissions, waste"
+pm25_exposure,PM2.5 exposure
+open_defecation_share,Open defecation
+water_use_efficiency_services,"Water-use efficiency, services"
+freshwater_fish_catch,Freshwater fish catch
+forest_area_share,Forest area (share of land)
+mortality_wash,Mortality from unsafe water and sanitation
+co2_agriculture,"CO₂ emissions, agriculture"
+co2_waste,"CO₂ emissions, waste"
+co2_lulucf_deforestation,"CO₂ net flux, LULUCF deforestation"
+co2_lulucf_forest_land,"CO₂ net flux, LULUCF forest land"
+co2_lulucf_other_land,"CO₂ net flux, LULUCF other land"
+co2_lulucf_total,"CO₂ net flux, LULUCF total"
+ch4_total_excl_lulucf,"CH₄ emissions, total excl. LULUCF"
+child_wasting_prevalence,Child wasting prevalence
+child_stunting_prevalence,Child stunting prevalence
+children_overweight_prevalence,Child overweight prevalence
+undernourishment_prevalence,Undernourishment prevalence
+malaria_incidence,Malaria incidence
+ncd_death_share,Non-communicable-disease death share
+communicable_death_share,Communicable-disease death share
+severe_food_insecurity_prevalence,Severe food insecurity prevalence
+hiv_new_infections,New HIV infections
+infant_mortality_rate,Infant mortality rate
+maternal_mortality_ratio,Maternal mortality ratio
+neonatal_deaths,Neonatal deaths
+immunization_bcg,BCG immunization
+immunization_measles,Measles immunization
+immunization_polio,Polio immunization
+tuberculosis_incidence,Tuberculosis incidence
+under5_mortality_rate,Under-five mortality rate
+population,Population
+child_dependency_ratio,Child dependency ratio
+population_growth_rate,Population growth rate
+urban_population_growth_rate,Urban population growth rate
+women_parliament_share,Women in parliament
+life_expectancy_60,Life expectancy at 60
+unemployment_rate,Unemployment rate
+youth_unemployment_rate,Youth unemployment rate
