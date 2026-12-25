@@ -26,7 +26,7 @@ test_that("decisions are applied and logged", {
                     action = c("accept", "keep"), value = NA, note = c("", "checked"))
   out <- tarp_apply_decisions(P, res, dec)
   r1 <- which(out$cleaned$country == e$country[1] & out$cleaned$year == e$year[1])
-  expect_equal(out$cleaned[[e$variable[1]]][r1], signif(e$repaired[1], 7))
+  expect_identical(out$cleaned[[e$variable[1]]][r1], e$repaired[1])
   expect_equal(out$log$final[2], out$log$original[2])
   expect_match(out$cleaned$repaired_cells[r1], e$variable[1])
 })

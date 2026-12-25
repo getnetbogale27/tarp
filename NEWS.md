@@ -15,6 +15,7 @@ The first version prepared for CRAN.
 * `citation("tarp")` says how to cite the package.
 * The user's random numbers are left as they were.
 * The package works on systems whose language settings do not use UTF-8.
+* The cleaned table no longer rounds your numbers to 7 digits.
 * `tarp_benchmark()` is no longer disturbed by objects of the same name in the
   user's workspace.
 

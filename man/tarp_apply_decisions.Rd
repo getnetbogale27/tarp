@@ -20,7 +20,8 @@ checked, repaired as a data error: \code{value} if given, else the repair of
 }
 \value{
 A list: \code{cleaned} (the panel as a table with accepted changes in
-place and a \code{repaired_cells} column) and \code{log} (one row per decision).
+place and a \code{repaired_cells} column; the other numbers are not changed)
+and \code{log} (one row per decision).
 }
 \description{
 The step behind \code{\link[=tarp_clean]{tarp_clean()}}, for a panel and a result made with the single steps.

@@ -40,16 +40,28 @@ test_that("tarp_clean() repairs data errors only, or what the decisions say", {
   out <- tarp_clean(x)
   E <- x$flags[x$flags$verdict == "error" & is.finite(x$flags$proposed), ]
   expect_equal(nrow(out$log), nrow(E)); expect_true(all(out$log$decision == "accept"))
-  M <- as.matrix(out$cleaned[, x$panel$ind]); O <- signif(x$panel$X, 7)
+  M <- as.matrix(out$cleaned[, x$panel$ind]); O <- x$panel$X
   at <- cbind(match(paste(E$country, E$year), paste(out$cleaned$country, out$cleaned$year)), match(E$variable, x$panel$ind))
-  expect_equal(unname(M[at]), signif(E$proposed, 7))
-  M[at] <- O[at]; expect_equal(unname(M), unname(O))                    # nothing else changed
+  expect_identical(unname(M[at]), E$proposed)
+  M[at] <- O[at]; expect_identical(unname(M), unname(O))                # nothing else changed
   k <- x$flags[1:3, ]; k$action <- c("accept", "keep", "custom"); k$value <- c(NA, NA, 9)
   log <- tarp_clean(x, k)$log
   expect_equal(log$final, c(k$proposed[1], x$flags$value[2], 9))
   k$action[1] <- "delete"; expect_error(tarp_clean(x, k), "Unknown action")
   k$action[1] <- "keep"; k$year[1] <- 1900; expect_error(tarp_clean(x, k), "not flagged")
   expect_equal(nrow(tarp_clean(x, k[0, ])$log), 0)
+})
+
+test_that("the cleaned table does not round the numbers", {
+  e <- d; e$people <- 123456789 + 1000003 * (e$year - 2000) + seq_len(nrow(e)); e$rate <- e$literacy_rate / 7
+  y <- tarp(e, progress = FALSE)
+  k <- y$flags[1:2, ]; k$action <- c("accept", "custom"); k$value <- c(NA, 987654321.25)
+  out <- tarp_clean(y, k[0, ])$cleaned
+  m <- match(paste(e$country, e$year), paste(out$country, out$year))
+  expect_identical(out$people[m], e$people); expect_equal(out$rate[m], e$rate, tolerance = 1e-13)
+  z <- tarp_clean(y, k)
+  expect_identical(z$cleaned[[k$variable[1]]][z$cleaned$country == k$country[1] & z$cleaned$year == k$year[1]], z$log$final[1])
+  expect_identical(z$cleaned[[k$variable[2]]][z$cleaned$country == k$country[2] & z$cleaned$year == k$year[2]], 987654321.25)
 })
 
 test_that("the summary counts every flag of one country once", {

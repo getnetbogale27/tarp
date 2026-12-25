@@ -115,12 +115,3 @@ tarp_repair_panel <- function(P, V, p = TARP_DEFAULTS, progress = NULL) {
   }
   do.call(rbind, out)
 }
-
-## the panel as a table, with every repaired cell put in place
-tarp_cleaned_table <- function(P, R) {
-  X <- P$X
-  if (nrow(R)) X[cbind(match(paste(R$country, R$year), paste(P$df$country, P$df$year)),
-                       match(R$variable, P$ind))] <- R$repaired
-  keep <- c("country", if (!identical(P$has_region, FALSE)) "region", "year")
-  cbind(P$df[, keep, drop = FALSE], as.data.frame(signif(X, 7), check.names = FALSE))
-}

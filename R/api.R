@@ -463,7 +463,8 @@ tarp_what_if <- function(P, country, variable, year, values, p = .settings_of(P)
 #'   checked, repaired as a data error: `value` if given, else the repair of
 #'   [tarp_repair_review()]), optional `value` and `note`.
 #' @return A list: `cleaned` (the panel as a table with accepted changes in
-#'   place and a `repaired_cells` column) and `log` (one row per decision).
+#'   place and a `repaired_cells` column; the other numbers are not changed)
+#'   and `log` (one row per decision).
 #' @examples
 #' sim <- tarp_simulate(seed = 1, n_region = 2, n_errors = 8, n_shocks = 2)
 #' result <- tarp_run(sim)
@@ -510,7 +511,7 @@ tarp_apply_decisions <- function(P, result, decisions) {
   X <- P$X
   X[cbind(orig_row, orig_col)[changed, , drop = FALSE]] <- new[changed]
   keepc <- c("country", if (!identical(P$has_region, FALSE)) "region", "year")
-  cleaned <- cbind(P$df[, keepc, drop = FALSE], as.data.frame(signif(X, 7), check.names = FALSE))
+  cleaned <- cbind(P$df[, keepc, drop = FALSE], as.data.frame(X, check.names = FALSE))
   rep_cells <- tapply(decisions$variable[changed], orig_row[changed],
                       function(v) paste(v, collapse = "; "))
   cleaned$repaired_cells <- ""
