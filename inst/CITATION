@@ -6,5 +6,5 @@ bibentry(
   author = c(person("Getnet B.", "Begashaw"), person("Temesgen", "Zewotir"), person("Solomon W.", "Harrar")),
   year = if (is.null(meta$Date)) "2026" else substr(meta$Date, 1, 4),
   note = paste("R package version", meta$Version),
-  url = "https://getnet-begashaw.shinyapps.io/TARP/"
+  url = "https://tarp.atrons.ai/"
 )

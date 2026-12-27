@@ -19,7 +19,7 @@ cell and propose repairs), \code{\link[=tarp_explain]{tarp_explain()}} (why one 
 Useful links:
 \itemize{
   \item \url{https://github.com/getnetbogale27/tarp}
-  \item \url{https://getnet-begashaw.shinyapps.io/TARP/}
+  \item \url{https://tarp.atrons.ai/}
   \item Report bugs at \url{https://github.com/getnetbogale27/tarp/issues}
 }
 

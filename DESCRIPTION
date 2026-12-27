@@ -22,7 +22,7 @@ Description: Finds suspicious values in tables of indicators by country and year
     a simulated benchmark panel with known errors is included.
 License: MIT + file LICENSE
 URL: https://github.com/getnetbogale27/tarp,
-    https://getnet-begashaw.shinyapps.io/TARP/
+    https://tarp.atrons.ai/
 BugReports: https://github.com/getnetbogale27/tarp/issues
 Encoding: UTF-8
 Language: en-GB
